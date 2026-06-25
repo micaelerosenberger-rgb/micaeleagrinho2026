@@ -1,0 +1,55 @@
+// Placar inicial do jogo
+let pontosAgro = 0;
+let pontosImpacto = 2; // O impacto começa com uma leve vantagem para simular o desafio real
+
+// Seleção dos elementos do DOM
+const placarAgroElem = document.getElementById('placar-agro');
+const placarImpactoElem = document.getElementById('placar-impacto');
+const feedbackElem = document.getElementById('feedback');
+
+// Inicializa os valores na tela assim que a página carrega
+placarAgroElem.innerText = pontosAgro;
+placarImpactoElem.innerText = pontosImpacto;
+
+/**
+ * Executa a jogada tática baseada na estratégia selecionada
+ * @param {string} estrategia - O identificador da ação escolhida pelo usuário
+ */
+function jogar(estrategia) {
+    // Verifica se o jogo já foi vencido
+    if (pontosAgro >= 5) {
+        feedbackElem.innerHTML = "<strong>🏆 Campeões!</strong> O Brasil atingiu o equilíbrio perfeito e venceu a Copa da Sustentabilidade!";
+        return;
+    }
+
+    // Processa a jogada de acordo com o botão clicado
+    switch(estrategia) {
+        case 'bioinsumos':
+            pontosAgro += 1;
+            feedbackElem.innerText = "Golaço! O Agronegócio reduziu o uso de defensivos químicos utilizando controle biológico.";
+            break;
+        case 'plantio-direto':
+            pontosAgro += 1;
+            feedbackElem.innerText = "Bela jogada! O solo retém mais água e carbono com a técnica do plantio direto.";
+            break;
+        case 'credito-familiar':
+            pontosAgro += 2;
+            if (pontosImpacto > 0) pontosImpacto -= 1; // Reduz o impacto ambiental
+            feedbackElem.innerText = "Assistência perfeita! Fortalecer a agricultura familiar diminui o êxodo rural e protege as matas ciliares.";
+            break;
+        case 'tecnologia':
+            pontosAgro += 1;
+            feedbackElem.innerText = "Tecnologia em campo! Drones evitam o desperdício de recursos aplicando insumos apenas onde é necessário.";
+            break;
+    }
+
+    // Atualiza os placares na interface
+    placarAgroElem.innerText = pontosAgro;
+    placarImpactoElem.innerText = pontosImpacto;
+
+    // Condição de vitória (Fim de jogo)
+    if (pontosAgro >= 5) {
+        feedbackElem.innerHTML = "<strong>🏆 Fim de Jogo!</strong> Alcançamos o selo de Agro Verde. Produção em alta e meio ambiente protegido!";
+        feedbackElem.style.color = "#fbc02d"; // Muda a cor do texto para dourado
+    }
+}
